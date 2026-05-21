@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Road Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="AI Road Monitor">
+      <span class="brand-mark"></span>
+      <span>AI Road Monitor</span>
+    </a>
+    <nav class="top-nav" aria-label="Основная навигация">
+      <a href="#map-section">Карта</a>
+      <a href="#workflow">Как работает</a>
+      <a href="#model">Модель</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">Учебная демо-панель для городских служб</p>
+        <h1>AI Road Monitor</h1>
+        <p class="hero-subtitle">Выявление проблемных дорог и дорожек с помощью искусственного интеллекта</p>
+        <p class="hero-description">
+          Сервис визуально показывает, как система могла бы анализировать данные с камер, датчиков и обращений жителей,
+          чтобы находить проблемные участки дорог и тротуаров Москвы.
+        </p>
+        <button class="primary-button" type="button" data-scroll-target="#map-section">
+          Посмотреть демо
+        </button>
+      </div>
+
+      <div class="hero-map-card" aria-label="Мини-карта с проблемными точками">
+        <div class="mini-map">
+          <span class="mini-road mini-road-a"></span>
+          <span class="mini-road mini-road-b"></span>
+          <span class="mini-road mini-road-c"></span>
+          <span class="mini-river"></span>
+          <span class="map-pin critical" style="--x: 30%; --y: 36%;"></span>
+          <span class="map-pin medium" style="--x: 62%; --y: 28%;"></span>
+          <span class="map-pin low" style="--x: 72%; --y: 64%;"></span>
+          <span class="map-pin critical" style="--x: 46%; --y: 70%;"></span>
+        </div>
+        <div class="hero-map-caption">
+          <strong>Москва</strong>
+          <span>248 моковых дефектов на карте</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Ключевая статистика">
+      <article class="stat-card">
+        <span class="stat-label">Обнаружено дефектов</span>
+        <strong>248</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Критических участков</span>
+        <strong>37</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Среднее время анализа</span>
+        <strong>2 мин</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Точность модели</span>
+        <strong>91%</strong>
+      </article>
+    </section>
+
+    <section class="dashboard-section" id="map-section">
+      <div class="section-heading">
+        <p class="eyebrow">Интерактивная витрина</p>
+        <h2>Карта проблемных зон Москвы</h2>
+        <p>Стилизованная схема показывает выдуманные участки с разным уровнем риска. Настоящие карты и API не используются.</p>
+      </div>
+
+      <div class="dashboard-layout">
+        <aside class="filters-panel" aria-label="Фильтры проблем">
+          <h3>Фильтры</h3>
+          <div class="filter-buttons">
+            <button class="filter-button active" type="button" data-filter="all">Все проблемы</button>
+            <button class="filter-button" type="button" data-filter="potholes">Ямы</button>
+            <button class="filter-button" type="button" data-filter="cracks">Трещины</button>
+            <button class="filter-button" type="button" data-filter="surface">Плохое покрытие</button>
+            <button class="filter-button" type="button" data-filter="sidewalk">Проблемные тротуары</button>
+            <button class="filter-button" type="button" data-filter="bike">Велодорожки</button>
+          </div>
+
+          <div class="legend">
+            <h3>Легенда</h3>
+            <p><span class="legend-dot critical"></span>Критическое состояние</p>
+            <p><span class="legend-dot medium"></span>Средние повреждения</p>
+            <p><span class="legend-dot low"></span>Небольшие дефекты</p>
+          </div>
+        </aside>
+
+        <div class="moscow-map" role="img" aria-label="Стилизованная карта Москвы с отмеченными дефектами">
+          <div class="map-district district-center">ЦАО</div>
+          <div class="map-district district-north">САО</div>
+          <div class="map-district district-east">ВАО</div>
+          <div class="map-district district-south">ЮАО</div>
+          <div class="map-district district-west">ЗАО</div>
+          <span class="map-line ring"></span>
+          <span class="map-line radial radial-a"></span>
+          <span class="map-line radial radial-b"></span>
+          <span class="map-line radial radial-c"></span>
+          <span class="map-river"></span>
+
+          <button class="problem-point critical" type="button" style="--x: 48%; --y: 35%;" data-filter="potholes" data-tooltip="Тверской район — ямы на дороге — высокий риск" aria-label="Тверской район, ямы, высокий риск"></button>
+          <button class="problem-point medium" type="button" style="--x: 63%; --y: 42%;" data-filter="cracks" data-tooltip="Сокольники — трещины покрытия — средний риск" aria-label="Сокольники, трещины, средний риск"></button>
+          <button class="problem-point critical" type="button" style="--x: 42%; --y: 50%;" data-filter="sidewalk" data-tooltip="Арбат — повреждение тротуара — высокий риск" aria-label="Арбат, тротуар, высокий риск"></button>
+          <button class="problem-point low" type="button" style="--x: 70%; --y: 30%;" data-filter="bike" data-tooltip="ВДНХ — неровная велодорожка — низкий риск" aria-label="ВДНХ, велодорожка, низкий риск"></button>
+          <button class="problem-point medium" type="button" style="--x: 36%; --y: 66%;" data-filter="surface" data-tooltip="Хамовники — плохое покрытие — средний риск" aria-label="Хамовники, плохое покрытие, средний риск"></button>
+          <button class="problem-point low" type="button" style="--x: 58%; --y: 72%;" data-filter="cracks" data-tooltip="Нагатино — мелкие трещины — низкий риск" aria-label="Нагатино, трещины, низкий риск"></button>
+          <button class="problem-point critical" type="button" style="--x: 75%; --y: 58%;" data-filter="potholes" data-tooltip="Перово — глубокие ямы — высокий риск" aria-label="Перово, ямы, высокий риск"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow-section" id="workflow">
+      <div class="section-heading">
+        <p class="eyebrow">Процесс</p>
+        <h2>Как это работает</h2>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span>1</span>
+          <h3>Сбор данных</h3>
+          <p>Камеры, датчики и обращения жителей формируют поток входных наблюдений.</p>
+        </article>
+        <article class="step-card">
+          <span>2</span>
+          <h3>Обработка</h3>
+          <p>Изображения и координаты очищаются, нормализуются и готовятся к анализу.</p>
+        </article>
+        <article class="step-card">
+          <span>3</span>
+          <h3>Анализ ИИ</h3>
+          <p>k-means группирует участки по состоянию, а компьютерное зрение находит дефекты.</p>
+        </article>
+        <article class="step-card">
+          <span>4</span>
+          <h3>Карта ремонта</h3>
+          <p>Система показывает приоритетные зоны для проверки и планирования ремонта.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="issues-section">
+      <div class="section-heading">
+        <p class="eyebrow">Моковые данные</p>
+        <h2>Проблемные участки</h2>
+      </div>
+      <div class="issues-table" role="table" aria-label="Список проблемных участков">
+        <div class="table-row table-head" role="row">
+          <span role="columnheader">Район</span>
+          <span role="columnheader">Тип проблемы</span>
+          <span role="columnheader">Уровень риска</span>
+          <span role="columnheader">Статус</span>
+        </div>
+        <div class="table-row" role="row">
+          <span role="cell">Тверской район</span>
+          <span role="cell">Ямы</span>
+          <span role="cell"><mark class="risk high">Высокий</mark></span>
+          <span role="cell">Требует ремонта</span>
+        </div>
+        <div class="table-row" role="row">
+          <span role="cell">Сокольники</span>
+          <span role="cell">Трещины</span>
+          <span role="cell"><mark class="risk medium">Средний</mark></span>
+          <span role="cell">На проверке</span>
+        </div>
+        <div class="table-row" role="row">
+          <span role="cell">Арбат</span>
+          <span role="cell">Тротуар</span>
+          <span role="cell"><mark class="risk high">Высокий</mark></span>
+          <span role="cell">Передано службам</span>
+        </div>
+        <div class="table-row" role="row">
+          <span role="cell">ВДНХ</span>
+          <span role="cell">Велодорожка</span>
+          <span role="cell"><mark class="risk low">Низкий</mark></span>
+          <span role="cell">Мониторинг</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="model-section" id="model">
+      <div class="model-copy">
+        <p class="eyebrow">Модель анализа</p>
+        <h2>От сырых данных к приоритетам ремонта</h2>
+        <p>
+          В демке показана концепция: k-means группирует похожие участки, компьютерное зрение ищет дефекты,
+          а прогнозная модель оценивает, где покрытие может ухудшиться быстрее.
+        </p>
+      </div>
+      <div class="model-diagram" aria-label="Схема анализа данных">
+        <div class="diagram-node">Данные</div>
+        <span></span>
+        <div class="diagram-node">ИИ-анализ</div>
+        <span></span>
+        <div class="diagram-node">Кластеры</div>
+        <span></span>
+        <div class="diagram-node">Карта проблем</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>AI Road Monitor</strong>
+    <span>Учебная демонстрация интерфейса</span>
+    <span>2026</span>
+  </footer>
+
+  <div class="tooltip" id="map-tooltip" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
